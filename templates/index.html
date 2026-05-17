@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Accessibility Map</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin="" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="app">
+        <aside id="sidebar">
+            <h1>Campus Accessibility Map</h1>
+            <p class="subtitle">Find and report accessible routes, entrances, and facilities.</p>
+            <div id="filter-container">
+                <label for="category-filter">Show me:</label>
+                <select id="category-filter">
+                    <option value="all">All Features</option>
+                    <option value="ramp">Wheelchair Ramps</option>
+                    <option value="bathroom">Accessible Restrooms</option>
+                    <option value="parking">Accessible Parking</option>
+                    <option value="quiet_study">Quiet Study Spaces</option>
+                    <option value="elevator">Elevators</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div id="points-list">
+                <h2>Nearby Reports</h2>
+                <p id="empty-state" class="empty-state"></p>
+                <ul id="point-items">
+                    <!-- dynamically populated -->
+                </ul>
+            </div>
+            <div id="add-point-section">
+                <button id="toggle-form-btn">Report an Accessibility Feature</button>
+                <div id="audit-form" style="display: none;">
+                    <h3>Report an Accessibility Feature</h3>
+                    <p class="hint">Click on the map to set the exact location, then fill in the details.</p>
+                    <div class="form-group">
+                        <input type="text" id="lat"  readonly placeholder="Latitude (click map)">
+                        <input type="text" id="lng"  readonly placeholder="Longitude (click map)">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="point-name" placeholder="e.g., Main Entrance Ramp">
+                    </div>
+                    <div class="form-group">
+                        <label for="point-category">Category:</label>
+                        <select id="point-category">
+                            <option value="ramp">Wheelchair Ramp</option>
+                            <option value="bathroom">Accessible Restroom</option>
+                            <option value="parking">Accessible Parking</option>
+                            <option value="quiet_study">Quiet Study Space</option>
+                            <option value="elevator">Elevator</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="difficulty">Accessibility Rating (1 = Very Easy, 5 = Very Difficult):</label>
+                        <input type="number" id="difficulty" min="1" max="5" value="3">
+                        <small class="rating-hint">How difficult is it to use this feature? 1 means no barriers, 5 means nearly unusable.</small>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="description" rows="3" placeholder="Describe the current conditions, obstacles, or helpful details..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <input type="url" id="photo-url" placeholder="Paste a photo URL (optional)">
+                    </div>
+                    <button id="submit-point">Add Report</button>
+                    <span id="form-status"></span>
+                </div>
+            </div>
+        </aside>
+        <main id="map"></main>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
+    <!-- Main App JS -->
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
+<!-- hmm -->
