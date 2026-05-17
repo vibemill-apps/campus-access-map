@@ -88,3 +88,4 @@ if __name__ == '__main__':
                 db.session.add(point)
             db.session.commit()
     app.run(debug=True)
+# adjust
